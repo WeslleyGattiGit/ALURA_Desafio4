@@ -11,21 +11,18 @@ public class NumerosPrimos {
         return true;
     }
 
-    public void listarPrimos(){
+    //lista os N primeiros numeros primos
+    public void listarPrimos(int pico){
         int count = 0;
-        boolean primo = true;
-        for(int talvezPrimo = 2; count < 10; talvezPrimo++){
-            for(int x = 2; x < talvezPrimo; x++){
-                if(talvezPrimo % x == 0){
-                    primo = false;
-                    break;
-                }
+        for (int i = 0 ; count < pico ; i++){
+            if(pico < 2) {
+                System.out.println("Não há.");
+                return;
             }
-            if (primo){
+            if(verificarPrimalidade(i)){
                 count++;
-                System.out.println(count+"º número primos:      "+talvezPrimo);
-            }else{primo = true;}
-
+                System.out.println(count+"º número: "+i);
+            }
         }
     }
 }
